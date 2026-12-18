@@ -180,7 +180,7 @@ const actB=()=>(S.branches||[]).filter(x=>x.activa);
 function curB(){const a=actB(),h=location.hash.slice(1);let id;try{id=localStorage.getItem('praia_cli_suc')}catch(e){}return a.find(x=>slug(x.nombre)===h)||a.find(x=>x.id===id)||a[0]}
 const onB=p=>{const b=curB();return !b||!Array.isArray(p.sucs)||p.sucs.includes(b.id)};
 const langs=['es',...Object.keys(S.langs?.activos||{}).filter(k=>S.langs.activos[k])];
-const st={L:'es',q:'',cart:ls.get(KC)||{items:{},coupon:''}};
+const st={L:(()=>{try{return localStorage.getItem('praia_lang')==='en'?'en':'es'}catch(e){return 'es'}})(),q:'',cart:ls.get(KC)||{items:{},coupon:''}};
 const t=k=>(T[st.L]||T.en)[k];
 const N=(o,k)=>st.L==='es'?o[k]:(o.tr?.[st.L]?.[k]||o[k]);
 const CN=c=>st.L==='es'?c.nombre:(c.tr?.[st.L]||c.nombre);

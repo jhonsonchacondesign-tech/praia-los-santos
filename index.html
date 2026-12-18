@@ -27,6 +27,10 @@ header.s{background:#0b0b0bee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #c9a
 .bar>img{height:44px;width:auto}
 @media(min-width:701px){.bar{height:96px}.bar>img{height:72px}header.s .bar{height:80px}header.s .bar>img{height:58px}.bar>img{transition:height .3s}}
 nav{display:flex;gap:4px;margin-left:auto}
+.tools{display:flex;align-items:center;gap:6px;margin-left:8px}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #c9a24a88;color:var(--g2)}.ico:hover{background:#c9a24a22}.ico svg{width:20px;height:20px}
+.lang{display:flex;border:1px solid #c9a24a88;border-radius:999px;padding:3px;margin-left:4px}.lang button{border:0;background:none;color:#fff;font:800 12px Manrope,sans-serif;min-width:36px;height:32px;border-radius:999px;cursor:pointer}.lang button.on{background:var(--gold);color:#111}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;display:grid;gap:10px}.fl{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;box-shadow:0 12px 28px -10px #000c;transition:transform .15s}.fl:hover{transform:scale(1.06)}.fl svg{width:28px;height:28px}.fl.wa{background:var(--gold);color:#111}.fl.ig{background:#0b0b0b;color:var(--g2);border:1px solid #c9a24a}
 nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;opacity:.9}
 nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
 .mbtn{display:none;margin-left:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
@@ -138,6 +142,7 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 .mf .row .btn{flex:1}
 
 @media(max-width:900px){
+ .tools{margin-left:auto}.tools .ico{display:none}.mbtn{margin-left:8px}
  nav{display:none;position:absolute;top:72px;left:12px;right:12px;flex-direction:column;background:#0b0b0bf5;border:1px solid #c9a24a44;border-radius:18px;padding:8px}
  nav.open{display:flex}
  nav a{padding:14px 16px}
@@ -157,6 +162,7 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
  <nav id="nv" aria-label="Secciones">
   <a href="#inicio">Inicio</a><a href="#experiencia">Experiencia</a><a href="#gastronomia">Gastronomía</a><a href="#bar">Bar</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a>
  </nav>
+ <div class="tools"><a class="ico" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener" aria-label="WhatsApp Praia Los Santos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="ico" href="https://www.instagram.com/praialossantos/" target="_blank" rel="noopener" aria-label="Instagram @praialossantos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.3 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><div class="lang" role="group" aria-label="Idioma"><button data-lg="es" class="on" aria-pressed="true">ES</button><button data-lg="en" aria-pressed="false">EN</button></div></div>
  <button class="mbtn" id="mb" aria-label="Abrir menú de secciones" aria-expanded="false">☰</button>
 </div></header>
 
@@ -166,9 +172,9 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
  <div class="hc">
   <h1 class="sr">Praia Los Santos · Beach Club, Restaurant & Bar</h1>
   <span class="ftv" role="img" aria-label="Feel The Vibes"></span>
-  <p>Playa Los Guayaberos · Santa Ana, Los Santos · Panamá</p>
+  <p>Beach club bohemio · Playa Los Guayaberos · La Villa de Los Santos</p>
   <a class="btn g menu-btn" href="cliente.html#los-santos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>MENÚ DIGITAL</a>
-  <div class="sub"><a class="btn o" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Reservar por WhatsApp</a><a class="btn o" href="#experiencia">Conoce Praia</a></div>
+  <div class="sub"><a class="btn o" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Reservar por WhatsApp</a><button class="btn o go" type="button">Cómo llegar</button></div>
  </div>
  <a class="scroll" href="#experiencia">Desliza ↓</a>
 </section>
@@ -176,9 +182,10 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 <section id="experiencia"><div class="wrap">
  <div class="split">
   <div>
-   <div class="kick">Beach club · Restaurant · Bar</div>
-   <h2>Tu lugar frente al mar en Los Santos</h2>
-   <p class="lead">Cruzas los arcos de madera y llegas a la arena. Bohíos con aire acondicionado, arenas con hamacas junto a los bares, lounges hundidos en la playa, el deck frente al mar y el jardín alrededor del DJ.</p>
+   <div class="kick">Somos · Beach club bohemio</div>
+   <h2>Pies en la arena, alma libre</h2>
+   <p class="lead">En Playa Los Guayaberos, en La Villa de Los Santos, hay un lugar donde el tiempo se mide en olas y en canciones. Praia mezcla buena comida, cócteles de autor y ambiente de fiesta; esa es nuestra clave. Llegas a almorzar y te quedas hasta que el cielo se vuelve dorado.</p>
+   <p class="lead" style="margin-top:12px">Cruza los arcos de madera y escoge tu rincón: un bohío fresco con aire acondicionado, una hamaca en la arena junto al bar, un lounge hundido para tu gente, el deck frente al mar o el jardín donde el DJ marca el ritmo.</p>
    <a class="btn g" href="cliente.html#los-santos" style="margin-top:14px">Ver el menú</a>
   </div>
   <div class="ph tall"><img src="img/lounge-arena.jpg" alt="Lounge hundido en la arena con amigos compartiendo" loading="lazy"></div>
@@ -194,17 +201,17 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 </div></section>
 
 <div class="wide"><img src="img/fachada.jpg" alt="Praia Los Santos visto desde la playa" loading="lazy"><span class="ftv sky" role="img" aria-label="Feel The Vibes"></span><div class="wrap">
- <h2>Del atardecer a la noche, en la arena</h2>
- <p class="lead">Un beach club hecho de madera, fibras naturales y luz cálida, pensado para quedarse todo el día.</p>
- <a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Reserva tu espacio</a>
+ <h2>Aquí el sol se despide bailando</h2>
+ <p class="lead">Madera, fibras tejidas a mano, luces cálidas y música en vivo. Un rincón bohemio en La Villa donde el día se estira y la noche llega sin avisar.</p>
+ <a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Aparta tu lugar</a>
 </div></div>
 
 <section id="gastronomia"><div class="wrap split">
  <div class="duo"><div class="ph"><img src="img/restaurante.jpg" alt="Ceviche y pulpo servidos en el restaurante" loading="lazy"></div><div class="ph"><img src="img/mesa-mar.jpg" alt="Mariscos y cóctel en una mesa frente al mar" loading="lazy"></div></div>
  <div>
   <div class="kick">Gastronomía</div>
-  <h2>Del mar a la mesa</h2>
-  <p class="lead">Ceviches, mariscos, pescado entero, grill y platos para compartir, preparados para disfrutarse con los pies en la arena.</p>
+  <h2>Sabor de mar, alma santeña</h2>
+  <p class="lead">Pesca fresca, ceviches que saben a costa, picadas para compartir y brasas que perfuman la tarde. Cocina panameña con un toque bohemio, para comer sin prisa y con las manos llenas de arena.</p>
   <ul class="list"><li><b>01</b>Trío de ceviches y coctel de camarón</li><li><b>02</b>Picada del mar y de la tierra</li><li><b>03</b>Pescado entero frito y filete con salsas de la casa</li><li><b>04</b>Hamburguesas y Rib Eye a la brasa</li></ul>
   <a class="btn g" href="cliente.html#los-santos">Ver menú completo</a>
  </div>
@@ -213,22 +220,22 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 <section id="bar"><div class="wrap split rev">
  <div>
   <div class="kick">Bar</div>
-  <h2>Cócteles en columpio</h2>
-  <p class="lead">Una barra de madera viva con columpios de cuerda, cócteles de la casa, clásicos y botellas para la mesa.</p>
+  <h2>Brindis en columpio</h2>
+  <p class="lead">Siéntate en un columpio frente a la barra de madera viva y deja que el bartender haga lo suyo: cócteles de la casa, clásicos de siempre y botellas para celebrar en grupo.</p>
   <a class="btn o" href="cliente.html#los-santos">Ver cócteles y botellas</a>
  </div>
  <div class="ph"><img src="img/bar.jpg" alt="Barra con columpios de cuerda y nichos iluminados" loading="lazy"></div>
 </div></section>
 
-<section id="galeria"><div class="wrap ghead"><div><div class="kick">Galería</div><h2>Así se vive Praia</h2></div><div class="gnav"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Foto siguiente">→</button></div></div>
+<section id="galeria"><div class="wrap ghead"><div><div class="kick">Galería</div><h2>Así suena, así se siente Praia</h2></div><div class="gnav"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Foto siguiente">→</button></div></div>
  <div class="rail" id="rail" tabindex="0" aria-label="Galería de fotos"></div>
 </section>
 
 <section id="visitanos"><div class="wrap">
  <div class="kick">Visítanos</div>
- <h2>Te esperamos en la playa</h2>
+ <h2>La arena te está esperando</h2>
  <div class="info">
-  <div class="card"><h3>Ubicación</h3><p>Playa Los Guayaberos<br>Santa Ana, Los Santos, Panamá</p><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Playa+Los+Guayaberos+Santa+Ana+Los+Santos+Panama" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="card"><h3>Ubicación</h3><p>Playa Los Guayaberos, Santa Ana<br>Junto al hotel Azuero Beach House<br>La Villa de Los Santos, Panamá</p><button class="btn o go" type="button">Cómo llegar</button></div>
   <div class="card"><h3>Reservas</h3><p>WhatsApp +507 6010-0099</p><a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Escríbenos</a></div>
   <div class="card"><h3>Síguenos</h3><p>Instagram @praialossantos</p><a class="btn o" href="https://www.instagram.com/praialossantos/" target="_blank" rel="noopener">Ver Instagram</a></div>
  </div>
@@ -242,6 +249,8 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
  <small>© 2026 Praia Los Santos · Beach Club, Restaurant & Bar</small>
 </div></footer>
 
+<div class="float"><a href="https://www.instagram.com/praialossantos/" target="_blank" rel="noopener" class="fl ig" aria-label="Instagram @praialossantos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.3 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener" class="fl wa" aria-label="WhatsApp +507 6010-0099"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a></div>
+<dialog id="dg"><div class="mf"><div class="seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Cómo llegar a Praia</h3><p class="hint">Playa Los Guayaberos, Santa Ana · junto al hotel Azuero Beach House</p><a class="btn g" href="https://www.google.com/maps/dir/?api=1&amp;destination=7.961697,-80.338998" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn o" href="https://waze.com/ul?ll=7.961697,-80.338998&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a><button type="button" class="btn o" id="gx">Cerrar</button></div></dialog>
 <dialog id="dl"><form class="mf" id="af" novalidate>
  <div class="seal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
  <h3 id="at">Administrador</h3>
@@ -257,6 +266,19 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 {
 const $=i=>document.getElementById(i);
 const G=[['entrada'],['aerea','l'],['lounge-arena'],['bar-columpios'],['fachada','l'],['camas'],['restaurante'],['bar','l'],['hamaca'],['dj'],['mesa-mar'],['lounge-mar']];
+
+/* Idiomas ES / EN */
+const EN={"Inicio": "Home", "Experiencia": "Experience", "Gastronomía": "Food", "Bar": "Bar", "Galería": "Gallery", "Visítanos": "Visit us", "Beach club bohemio · Playa Los Guayaberos · La Villa de Los Santos": "Bohemian beach club · Playa Los Guayaberos · La Villa de Los Santos", "MENÚ DIGITAL": "DIGITAL MENU", "Reservar por WhatsApp": "Book on WhatsApp", "Conoce Praia": "Discover Praia", "Desliza ↓": "Scroll ↓", "Somos · Beach club bohemio": "About us · Bohemian beach club", "Pies en la arena, alma libre": "Feet in the sand, free spirit", "En Playa Los Guayaberos, en La Villa de Los Santos, hay un lugar donde el tiempo se mide en olas y en canciones. Praia mezcla buena comida, cócteles de autor y ambiente de fiesta; esa es nuestra clave. Llegas a almorzar y te quedas hasta que el cielo se vuelve dorado.": "On Playa Los Guayaberos, in La Villa de Los Santos, there is a place where time is measured in waves and songs. Praia blends great food, signature cocktails and a party vibe; that is our secret. You come for lunch and stay until the sky turns gold.", "Cruza los arcos de madera y escoge tu rincón: un bohío fresco con aire acondicionado, una hamaca en la arena junto al bar, un lounge hundido para tu gente, el deck frente al mar o el jardín donde el DJ marca el ritmo.": "Walk through the wooden arches and pick your spot: a cool air-conditioned bohío, a hammock in the sand by the bar, a sunken lounge for your crew, the oceanfront deck or the garden where the DJ sets the rhythm.", "Ver el menú": "See the menu", "Nuestras áreas": "Our spaces", "Bohíos": "Bohíos", "Áreas cerradas con aire acondicionado.": "Enclosed, air-conditioned areas.", "Arenas": "Arenas", "Junto a los bares, con hamacas y sillas pajareras.": "Next to the bars, with hammocks and hanging chairs.", "Lounge": "Lounge", "Salas hundidas en la arena para tu grupo.": "Sunken lounges in the sand for your group.", "Deck": "Deck", "Frente al mar, en el mezanine de madera.": "Oceanfront, on the wooden mezzanine.", "Jardín": "Garden", "Alrededor del DJ, donde se vive el vibe.": "Around the DJ, where the vibe lives.", "Aquí el sol se despide bailando": "Here the sun says goodbye dancing", "Madera, fibras tejidas a mano, luces cálidas y música en vivo. Un rincón bohemio en La Villa donde el día se estira y la noche llega sin avisar.": "Wood, hand-woven fibers, warm lights and live music. A bohemian corner in La Villa where the day stretches out and the night arrives unannounced.", "Aparta tu lugar": "Save your spot", "Sabor de mar, alma santeña": "Taste of the sea, Santeño soul", "Pesca fresca, ceviches que saben a costa, picadas para compartir y brasas que perfuman la tarde. Cocina panameña con un toque bohemio, para comer sin prisa y con las manos llenas de arena.": "Fresh catch, ceviches that taste of the coast, platters to share and a grill that perfumes the afternoon. Panamanian cooking with a bohemian touch, to enjoy slowly with sand on your hands.", "Trío de ceviches y coctel de camarón": "Ceviche trio and shrimp cocktail", "Picada del mar y de la tierra": "Sea and land platters", "Pescado entero frito y filete con salsas de la casa": "Whole fried fish and fillet with house sauces", "Hamburguesas y Rib Eye a la brasa": "Burgers and grilled Rib Eye", "Ver menú completo": "See full menu", "Brindis en columpio": "Cheers on a swing", "Siéntate en un columpio frente a la barra de madera viva y deja que el bartender haga lo suyo: cócteles de la casa, clásicos de siempre y botellas para celebrar en grupo.": "Take a swing seat at the live-edge wooden bar and let the bartender work the magic: house cocktails, timeless classics and bottles to celebrate together.", "Ver cócteles y botellas": "See cocktails and bottles", "Así suena, así se siente Praia": "This is how Praia sounds and feels", "La arena te está esperando": "The sand is waiting for you", "Ubicación": "Location", "La Villa de Los Santos, Panamá": "La Villa de Los Santos, Panama", "Cómo llegar": "Get directions", "Cómo llegar a Praia": "Getting to Praia", "Playa Los Guayaberos, Santa Ana · junto al hotel Azuero Beach House": "Playa Los Guayaberos, Santa Ana · next to Azuero Beach House hotel", "Abrir en Google Maps": "Open in Google Maps", "Abrir en Waze": "Open in Waze", "Cerrar": "Close", "Junto al hotel Azuero Beach House": "Next to Azuero Beach House hotel", "Reservas": "Reservations", "Escríbenos": "Message us", "Síguenos": "Follow us", "Ver Instagram": "See Instagram", "ADMINISTRADOR": "ADMIN", "Administrador": "Admin", "Ingresa con el correo y la contraseña del administrador.": "Sign in with the admin email and password.", "Correo": "Email", "Contraseña": "Password", "Repite la contraseña": "Repeat the password", "Cancelar": "Cancel", "Ingresar": "Sign in", "Crear acceso de administrador": "Create admin access", "Primera vez: define el correo y la contraseña con los que entrarás al panel.": "First time: set the email and password you will use to enter the panel.", "Crear y entrar": "Create and enter"};
+const orig=new Map();
+function walk(n,f){for(const c of n.childNodes){if(c.nodeType===3)f(c);else if(c.nodeType===1&&!/^(SCRIPT|STYLE|svg)$/i.test(c.nodeName))walk(c,f)}}
+function setLang(l){
+ walk(document.body,t=>{const k=orig.has(t)?orig.get(t):t.nodeValue.trim();if(!orig.has(t)){if(!EN[k])return;orig.set(t,k)}const tr=l==='en'?EN[k]:k;t.nodeValue=t.nodeValue.replace(t.nodeValue.trim(),tr)});
+ document.documentElement.lang=l;document.querySelectorAll('[data-lg]').forEach(b=>{b.classList.toggle('on',b.dataset.lg===l);b.setAttribute('aria-pressed',b.dataset.lg===l)});
+ try{localStorage.setItem('praia_lang',l)}catch(_){}
+}
+window.praiaLang=()=>{try{return localStorage.getItem('praia_lang')||'es'}catch(_){return 'es'}};
+document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
+if(praiaLang()==='en')setLang('en');
 $('rail').innerHTML=G.map(([n,c])=>`<figure class="${c||''}"><img src="img/${n}.jpg" alt="" loading="lazy"></figure>`).join('');
 const step=d=>$('rail').scrollBy({left:d*$('rail').clientWidth*.8,behavior:'smooth'});
 $('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
@@ -270,8 +292,9 @@ const KA='praia_admin_auth',KS='praia_admin_sess';
 const get=()=>{try{return JSON.parse(localStorage.getItem(KA))}catch(e){return null}};
 async function hash(u,p){const d=new TextEncoder().encode('praia|'+u.trim().toLowerCase()+'|'+p);try{const b=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of d)h=(h*31+c)|0;return 'f'+h}}
 let auth=null;
-$('adm').onclick=()=>{auth=get();const nw=!auth;$('at').textContent=nw?'Crear acceso de administrador':'Administrador';$('ah').textContent=nw?'Primera vez: define el correo y la contraseña con los que entrarás al panel.':'Ingresa con el correo y la contraseña del administrador.';$('acl').hidden=!nw;$('as').textContent=nw?'Crear y entrar':'Ingresar';$('ap').autocomplete=nw?'new-password':'current-password';$('ar').textContent='';$('dl').showModal();$('ae').focus()};
+$('adm').onclick=()=>{auth=get();const nw=!auth;$('at').textContent=nw?'Crear acceso de administrador':'Administrador';$('ah').textContent=nw?'Primera vez: define el correo y la contraseña con los que entrarás al panel.':'Ingresa con el correo y la contraseña del administrador.';$('acl').hidden=!nw;$('as').textContent=nw?'Crear y entrar':'Ingresar';$('ap').autocomplete=nw?'new-password':'current-password';$('ar').textContent='';if(praiaLang()==='en')setLang('en');$('dl').showModal();$('ae').focus()};
 $('ax').onclick=()=>$('dl').close();
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>$('dg').showModal());$('gx').onclick=()=>$('dg').close();$('dg').addEventListener('click',e=>{if(e.target===$('dg'))$('dg').close()});
 $('dl').addEventListener('click',e=>{if(e.target===$('dl'))$('dl').close()});
 $('af').addEventListener('submit',async e=>{
  e.preventDefault();const u=$('ae').value.trim(),p=$('ap').value;
