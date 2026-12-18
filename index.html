@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praia Los Santos · Beach Club, Restaurant & Bar</title>
+<meta name="claude:search" content="Sitio web de una sola página para un beach club, restaurante y bar frente al mar en Playa Los Guayaberos, Los Santos, Panamá. Foto de playa a pantalla completa con botón dorado de menú digital, secciones de experiencia, gastronomía, bar, galería y contacto, y acceso de administrador al pie. Estilo premium en negro, blanco y dorado.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0b0b0b;--k2:#151412;--w:#fff;--g:#c9a24a;--g2:#e8d39b;--gold:linear-gradient(135deg,#f1dc9c 0%,#c9a24a 48%,#9c7426 100%);--mut:#b9b2a4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.ftv{display:block;aspect-ratio:1000/186;background:currentColor;-webkit-mask:url(assets/feel-the-vibes.png) center/contain no-repeat;mask:url(assets/feel-the-vibes.png) center/contain no-repeat}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.s{background:#0b0b0bee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #c9a24a40}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.bar>img{height:44px;width:auto}
+@media(min-width:701px){.bar{height:96px}.bar>img{height:72px}header.s .bar{height:80px}header.s .bar>img{height:58px}.bar>img{transition:height .3s}}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;opacity:.9}
+nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
+.mbtn{display:none;margin-left:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:800 15px Manrope,sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .25s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--gold);color:#111;box-shadow:0 14px 34px -14px #c9a24acc}
+.btn.g:hover{box-shadow:0 18px 44px -12px #e8d39bcc}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--g)}
+.btn.o:hover{background:#c9a24a22}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+
+/* hero */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{position:relative;min-height:100svh;display:grid;place-items:end center;text-align:center;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{animation:zoom 22s ease-out both;object-position:center 22%}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008 0%,#0000 18%,#0000 42%,#000d 78%,#000 100%)}
+.hc{position:relative;z-index:1;padding:0 16px 84px;display:grid;justify-items:center;gap:14px}
+.hc .logo{width:min(380px,74vw);filter:drop-shadow(0 6px 24px #0008)}
+.hc .ftv{width:min(330px,66vw);color:#fff;margin-top:-4px}
+.hc p{margin:4px 0 14px;font-weight:600;color:#f3ecdd;letter-spacing:.02em}
+.menu-btn{min-height:68px;padding:0 40px;font-size:18px;letter-spacing:.08em;animation:glow 2.8s ease-in-out infinite}
+.menu-btn svg{width:24px;height:24px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #e8d39b66,0 16px 40px -14px #c9a24a}50%{box-shadow:0 0 0 12px #e8d39b00,0 16px 40px -14px #c9a24a}}
+.hc .sub{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.scroll{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:1;font-size:12px;font-weight:700;opacity:.75;text-decoration:none}
+
+/* sections */
+section{padding:clamp(72px,10vw,130px) 0}
+.kick{color:var(--g);font-weight:800;font-size:14px;margin-bottom:12px}
+.lead{font-size:18px;color:#e7e1d4;max-width:60ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.ph:hover img{transform:scale(1.04)}
+
+#experiencia{background:var(--k)}
+.tall{aspect-ratio:4/5}
+.areas{font-size:clamp(24px,3vw,32px);margin-top:clamp(48px,7vw,80px)}
+.spaces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+.sp{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#222}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.sp:hover img{transform:scale(1.06)}
+.sp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000d)}
+.sp div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.sp h3{font-size:20px}
+.sp p{margin:4px 0 0;font-size:14px;color:#e7e1d4}
+
+.wide{position:relative;min-height:72vh;display:grid;align-items:end;overflow:hidden}
+.wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d 0%,#0007 45%,#0000 75%)}
+.wide .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(48px,8vw,96px)}
+.wide h2{max-width:14ch}
+.wide .sky{position:absolute;z-index:1;top:clamp(56px,9vw,120px);left:50%;translate:-50% 0;width:min(900px,84vw);color:#fff;filter:drop-shadow(0 4px 18px #0006)}
+.wide .lead{margin:16px 0 26px}
+
+#gastronomia{background:#f6f1e7;color:#111}
+#gastronomia .lead{color:#3b3630}
+#gastronomia .kick{color:#8a6a1f}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.duo .ph{aspect-ratio:2/3}
+.duo .ph:last-child{margin-top:48px}
+.list{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:10px}
+.list li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #1111171f;padding-bottom:10px;font-weight:600}
+.list li b{color:#8a6a1f;font-family:Archivo,sans-serif}
+
+#bar .ph{aspect-ratio:3/2}
+
+#galeria{padding-bottom:clamp(56px,8vw,96px)}
+.ghead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.gnav{display:flex;gap:8px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--g);background:none;color:#fff;font-size:20px;cursor:pointer}
+.gnav button:hover{background:#c9a24a22}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,4vw,40px) 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:none;width:min(340px,76vw);aspect-ratio:2/3;margin:0;border-radius:20px;overflow:hidden;scroll-snap-align:center}
+.rail figure.l{width:min(620px,86vw)}
+.rail img{width:100%;height:100%;object-fit:cover}
+
+#visitanos{background:var(--k2);border-top:1px solid #c9a24a33}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:#1d1b18;border:1px solid #c9a24a33;border-radius:20px;padding:24px}
+.card h3{font-size:18px;margin-bottom:8px;color:var(--g2)}
+.card p{margin:0 0 16px;color:#e7e1d4}
+.card .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+footer{padding:48px 0 40px;text-align:center;border-top:1px solid #ffffff14}
+footer img{height:56px;width:auto;margin:0 auto 14px}
+footer .ftv{width:200px;color:var(--g);margin:0 auto 24px}
+footer small{display:block;color:#8d877b;margin-top:22px}
+.admin{min-height:44px;font-size:13px;letter-spacing:.12em}
+.admin svg{width:16px;height:16px}
+
+/* modal */
+dialog{border:0;padding:0;border-radius:26px;background:#141311;color:#fff;width:min(420px,92vw);box-shadow:0 0 0 1px #c9a24a55,0 40px 80px -20px #000}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.mf{padding:30px 28px 26px;display:grid;gap:14px}
+.mf .seal{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 4px}
+.mf .seal svg{width:28px;height:28px;stroke:#111;fill:none;stroke-width:2}
+.mf h3{font-size:24px;text-align:center}
+.mf .hint{margin:-6px 0 4px;text-align:center;color:var(--mut);font-size:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid #ffffff2e;background:#0b0b0b;color:#fff}
+.err{color:#ff9a8a;font-size:14px;min-height:1.2em;margin:0}
+.mf .row{display:flex;gap:10px}
+.mf .row .btn{flex:1}
+
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:72px;left:12px;right:12px;flex-direction:column;background:#0b0b0bf5;border:1px solid #c9a24a44;border-radius:18px;padding:8px}
+ nav.open{display:flex}
+ nav a{padding:14px 16px}
+ .mbtn{display:block}
+ .split,.duo-wrap{grid-template-columns:minmax(0,1fr)}
+ .spaces{grid-template-columns:repeat(2,minmax(0,1fr))}.sp:last-child{grid-column:1/-1;aspect-ratio:16/9}
+ .info{grid-template-columns:minmax(0,1fr)}
+ .rev .ph{order:-1}
+}
+@media(max-width:520px){.spaces{gap:10px}.sp h3{font-size:17px}.sp p{display:none}.menu-btn{width:100%;max-width:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap bar">
+ <img src="assets/logo-blanco.png" alt="Praia Los Santos">
+ <nav id="nv" aria-label="Secciones">
+  <a href="#inicio">Inicio</a><a href="#experiencia">Experiencia</a><a href="#gastronomia">Gastronomía</a><a href="#bar">Bar</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a>
+ </nav>
+ <button class="mbtn" id="mb" aria-label="Abrir menú de secciones" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+ <picture><img src="img/entrada.jpg" alt="Arcos de madera iluminados en la entrada de Praia Los Santos"></picture>
+ <div class="hc">
+  <h1 class="sr">Praia Los Santos · Beach Club, Restaurant & Bar</h1>
+  <span class="ftv" role="img" aria-label="Feel The Vibes"></span>
+  <p>Playa Los Guayaberos · Santa Ana, Los Santos · Panamá</p>
+  <a class="btn g menu-btn" href="cliente.html#los-santos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>MENÚ DIGITAL</a>
+  <div class="sub"><a class="btn o" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Reservar por WhatsApp</a><a class="btn o" href="#experiencia">Conoce Praia</a></div>
+ </div>
+ <a class="scroll" href="#experiencia">Desliza ↓</a>
+</section>
+
+<section id="experiencia"><div class="wrap">
+ <div class="split">
+  <div>
+   <div class="kick">Beach club · Restaurant · Bar</div>
+   <h2>Tu lugar frente al mar en Los Santos</h2>
+   <p class="lead">Cruzas los arcos de madera y llegas a la arena. Bohíos con aire acondicionado, arenas con hamacas junto a los bares, lounges hundidos en la playa, el deck frente al mar y el jardín alrededor del DJ.</p>
+   <a class="btn g" href="cliente.html#los-santos" style="margin-top:14px">Ver el menú</a>
+  </div>
+  <div class="ph tall"><img src="img/lounge-arena.jpg" alt="Lounge hundido en la arena con amigos compartiendo" loading="lazy"></div>
+ </div>
+ <h3 class="areas">Nuestras áreas</h3>
+ <div class="spaces">
+  <div class="sp"><img src="img/bar.jpg" alt="Área Bohíos de Praia Los Santos" loading="lazy"><div><h3>Bohíos</h3><p>Áreas cerradas con aire acondicionado.</p></div></div>
+  <div class="sp"><img src="img/hamaca.jpg" alt="Área Arenas de Praia Los Santos" loading="lazy"><div><h3>Arenas</h3><p>Junto a los bares, con hamacas y sillas pajareras.</p></div></div>
+  <div class="sp"><img src="img/lounge-mar.jpg" alt="Área Lounge de Praia Los Santos" loading="lazy"><div><h3>Lounge</h3><p>Salas hundidas en la arena para tu grupo.</p></div></div>
+  <div class="sp"><img src="img/camas.jpg" alt="Área Deck de Praia Los Santos" loading="lazy"><div><h3>Deck</h3><p>Frente al mar, en el mezanine de madera.</p></div></div>
+  <div class="sp"><img src="img/dj.jpg" alt="Área Jardín de Praia Los Santos" loading="lazy"><div><h3>Jardín</h3><p>Alrededor del DJ, donde se vive el vibe.</p></div></div>
+ </div>
+</div></section>
+
+<div class="wide"><img src="img/fachada.jpg" alt="Praia Los Santos visto desde la playa" loading="lazy"><span class="ftv sky" role="img" aria-label="Feel The Vibes"></span><div class="wrap">
+ <h2>Del atardecer a la noche, en la arena</h2>
+ <p class="lead">Un beach club hecho de madera, fibras naturales y luz cálida, pensado para quedarse todo el día.</p>
+ <a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Reserva tu espacio</a>
+</div></div>
+
+<section id="gastronomia"><div class="wrap split">
+ <div class="duo"><div class="ph"><img src="img/restaurante.jpg" alt="Ceviche y pulpo servidos en el restaurante" loading="lazy"></div><div class="ph"><img src="img/mesa-mar.jpg" alt="Mariscos y cóctel en una mesa frente al mar" loading="lazy"></div></div>
+ <div>
+  <div class="kick">Gastronomía</div>
+  <h2>Del mar a la mesa</h2>
+  <p class="lead">Ceviches, mariscos, pescado entero, grill y platos para compartir, preparados para disfrutarse con los pies en la arena.</p>
+  <ul class="list"><li><b>01</b>Trío de ceviches y coctel de camarón</li><li><b>02</b>Picada del mar y de la tierra</li><li><b>03</b>Pescado entero frito y filete con salsas de la casa</li><li><b>04</b>Hamburguesas y Rib Eye a la brasa</li></ul>
+  <a class="btn g" href="cliente.html#los-santos">Ver menú completo</a>
+ </div>
+</div></section>
+
+<section id="bar"><div class="wrap split rev">
+ <div>
+  <div class="kick">Bar</div>
+  <h2>Cócteles en columpio</h2>
+  <p class="lead">Una barra de madera viva con columpios de cuerda, cócteles de la casa, clásicos y botellas para la mesa.</p>
+  <a class="btn o" href="cliente.html#los-santos">Ver cócteles y botellas</a>
+ </div>
+ <div class="ph"><img src="img/bar.jpg" alt="Barra con columpios de cuerda y nichos iluminados" loading="lazy"></div>
+</div></section>
+
+<section id="galeria"><div class="wrap ghead"><div><div class="kick">Galería</div><h2>Así se vive Praia</h2></div><div class="gnav"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Foto siguiente">→</button></div></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Galería de fotos"></div>
+</section>
+
+<section id="visitanos"><div class="wrap">
+ <div class="kick">Visítanos</div>
+ <h2>Te esperamos en la playa</h2>
+ <div class="info">
+  <div class="card"><h3>Ubicación</h3><p>Playa Los Guayaberos<br>Santa Ana, Los Santos, Panamá</p><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Playa+Los+Guayaberos+Santa+Ana+Los+Santos+Panama" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="card"><h3>Reservas</h3><p>WhatsApp +507 6010-0099</p><a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Escríbenos</a></div>
+  <div class="card"><h3>Síguenos</h3><p>Instagram @praialossantos</p><a class="btn o" href="https://www.instagram.com/praialossantos/" target="_blank" rel="noopener">Ver Instagram</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <img src="assets/logo-blanco.png" alt="Praia Los Santos">
+ <span class="ftv" role="img" aria-label="Feel The Vibes"></span>
+ <button class="btn o admin" id="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>ADMINISTRADOR</button>
+ <small>© 2026 Praia Los Santos · Beach Club, Restaurant & Bar</small>
+</div></footer>
+
+<dialog id="dl"><form class="mf" id="af" novalidate>
+ <div class="seal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+ <h3 id="at">Administrador</h3>
+ <p class="hint" id="ah">Ingresa con el correo y la contraseña del administrador.</p>
+ <label>Correo<input id="ae" type="email" autocomplete="username" required></label>
+ <label>Contraseña<input id="ap" type="password" autocomplete="current-password" required></label>
+ <label id="acl" hidden>Repite la contraseña<input id="ac" type="password" autocomplete="new-password"></label>
+ <p class="err" id="ar" role="alert"></p>
+ <div class="row"><button type="button" class="btn o" id="ax">Cancelar</button><button class="btn g" id="as">Ingresar</button></div>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const G=[['entrada'],['aerea','l'],['lounge-arena'],['bar-columpios'],['fachada','l'],['camas'],['restaurante'],['bar','l'],['hamaca'],['dj'],['mesa-mar'],['lounge-mar']];
+$('rail').innerHTML=G.map(([n,c])=>`<figure class="${c||''}"><img src="img/${n}.jpg" alt="" loading="lazy"></figure>`).join('');
+const step=d=>$('rail').scrollBy({left:d*$('rail').clientWidth*.8,behavior:'smooth'});
+$('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
+$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const hd=$('hd');const onS=()=>hd.classList.toggle('s',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+$('mb').onclick=()=>{const o=$('nv').classList.toggle('open');$('mb').setAttribute('aria-expanded',o)};
+$('nv').addEventListener('click',e=>{if(e.target.closest('a')){$('nv').classList.remove('open');$('mb').setAttribute('aria-expanded',false)}});
+
+/* Acceso de administrador: usa la misma cuenta del panel (guardada en este navegador). */
+const KA='praia_admin_auth',KS='praia_admin_sess';
+const get=()=>{try{return JSON.parse(localStorage.getItem(KA))}catch(e){return null}};
+async function hash(u,p){const d=new TextEncoder().encode('praia|'+u.trim().toLowerCase()+'|'+p);try{const b=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of d)h=(h*31+c)|0;return 'f'+h}}
+let auth=null;
+$('adm').onclick=()=>{auth=get();const nw=!auth;$('at').textContent=nw?'Crear acceso de administrador':'Administrador';$('ah').textContent=nw?'Primera vez: define el correo y la contraseña con los que entrarás al panel.':'Ingresa con el correo y la contraseña del administrador.';$('acl').hidden=!nw;$('as').textContent=nw?'Crear y entrar':'Ingresar';$('ap').autocomplete=nw?'new-password':'current-password';$('ar').textContent='';$('dl').showModal();$('ae').focus()};
+$('ax').onclick=()=>$('dl').close();
+$('dl').addEventListener('click',e=>{if(e.target===$('dl'))$('dl').close()});
+$('af').addEventListener('submit',async e=>{
+ e.preventDefault();const u=$('ae').value.trim(),p=$('ap').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u))return $('ar').textContent='Escribe un correo válido.';
+ if(!auth){
+  if(p.length<8)return $('ar').textContent='La contraseña debe tener al menos 8 caracteres.';
+  if(p!==$('ac').value)return $('ar').textContent='Las contraseñas no coinciden.';
+  auth={user:u,hash:await hash(u,p)};try{localStorage.setItem(KA,JSON.stringify(auth))}catch(_){}
+ }else if(u.toLowerCase()!==String(auth.user).toLowerCase()||await hash(u,p)!==auth.hash){$('ap').value='';return $('ar').textContent='Correo o contraseña incorrectos.'}
+ try{sessionStorage.setItem(KS,'1')}catch(_){}
+ location.href='panel.html#inicio';
+});
+}
+</script>
+</body>
+</html>
