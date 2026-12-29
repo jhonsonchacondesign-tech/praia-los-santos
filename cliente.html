@@ -116,6 +116,14 @@ dialog img.big{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;b
 .empty{color:var(--mut);text-align:center;padding:20px}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#0b0b0b;color:#fff;border:1px solid var(--pa);padding:10px 16px;border-radius:12px;z-index:20;display:none;max-width:90vw}
 @media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+#ev{margin:auto;border-radius:24px;width:min(460px,94vw,calc(100dvh - 170px));min-width:min(290px,94vw);border:1px solid var(--pa);background:#0b0b0b;color:#fff;padding:0;overflow:hidden}
+#ev .in{padding:0 0 16px;gap:12px}
+#ev .evt{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;margin-bottom:-12px}#ev .evt b{flex:1;color:var(--pa);font-size:15px;line-height:1.2}
+#ev .x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+.evr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.evr::-webkit-scrollbar{display:none}
+.evr img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center;display:block}
+.evd{display:flex;justify-content:center}.evd button{width:36px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.evd button:before{content:"";width:9px;height:9px;border-radius:9px;background:#ffffff55;transition:.2s}.evd button.on:before{width:24px;background:var(--pa)}
+#ev .acts{display:flex;gap:10px;padding:0 16px}#ev .acts .btn{flex:1;text-decoration:none}
 #wel{margin:auto;border-radius:24px;width:min(400px,92vw);border:1px solid var(--pa);background:#0b0b0b;color:#fff}
 #wel .in{padding:0 0 18px;gap:12px}
 #wel img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
@@ -143,6 +151,7 @@ dialog img.big{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;b
 </div>
 <button class="btn fab" id="fab" hidden><span id="fabl">Mi pedido</span><span class="row" style="display:flex;gap:10px;align-items:center"><span id="fabt"></span><span class="n" id="fabn">0</span></span></button>
 <dialog id="dlg"><div class="in" id="dc"></div></dialog>
+<dialog id="ev" aria-label="Evento"><div class="in" id="evc"></div></dialog>
 <dialog id="wel"><div class="in" id="wc"></div></dialog>
 <div id="toast"></div>
 
@@ -175,6 +184,15 @@ if(window.praiaMigrarContactos(S))ls.set(K,S);
 if(window.praiaMenuLosSantos(S))ls.set(K,S);
 if(window.praiaMenuLosSantos2(S))ls.set(K,S);
 if(window.praiaMigrarUbic(S))ls.set(K,S);
+if(window.praiaPromosAmador?.(S))ls.set(K,S);
+if(window.praiaSoloSantos?.(S))ls.set(K,S);
+if(window.praiaBebidasSantos?.(S,uid))ls.set(K,S);
+if(window.praiaComidaSantos?.(S))ls.set(K,S);
+if(window.praiaApagarLS?.(S))ls.set(K,S);
+if(window.praiaLicoresSantos?.(S))ls.set(K,S);
+if(window.praiaApagarPerrier?.(S))ls.set(K,S);
+if(window.praiaFotoExtra?.(S))ls.set(K,S);
+if(window.praiaWhiteParty?.(S,uid))ls.set(K,S);
 const slug=n=>(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^praia\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const actB=()=>(S.branches||[]).filter(x=>x.activa);
 function curB(){const a=actB(),h=location.hash.slice(1);let id;try{id=localStorage.getItem('praia_cli_suc')}catch(e){}return a.find(x=>slug(x.nombre)===h)||a.find(x=>x.id===id)||a[0]}
@@ -187,7 +205,7 @@ const CN=c=>st.L==='es'?c.nombre:(c.tr?.[st.L]||c.nombre);
 const money=n=>{try{return new Intl.NumberFormat(st.L==='es'?'es-PA':'en-US',{style:'currency',currency:S.biz.moneda||'USD',currencyDisplay:'narrowSymbol'}).format(+n||0)}catch(e){return '$'+(+n||0).toFixed(2)}};
 const P=id=>S.prods.find(p=>p.id===id);
 const promoToday=pr=>pr.activa&&pr.dias.includes(new Date().getDay())&&(!pr.desde||nowHM()>=pr.desde)&&(!pr.hasta||nowHM()<=pr.hasta);
-const todayPromos=()=>S.promos.filter(promoToday);
+const todayPromos=()=>S.promos.filter(p=>onB(p)&&promoToday(p));
 const promoOf=id=>todayPromos().find(p=>p.prods.includes(id));
 const couponOk=c=>c&&c.activo&&(!c.hasta||c.hasta>=today())&&(!c.desde||c.desde<=today())&&(!c.usosMax||(c.usos||0)<c.usosMax);
 const saveCart=()=>ls.set(KC,st.cart);
@@ -213,15 +231,15 @@ function render(){
  const cats=S.cats.filter(c=>c.activa);
  const vis=p=>onB(p)&&(!q||(N(p,'nombre')+' '+(N(p,'desc')||'')).toLowerCase().includes(q));
  const tp=todayPromos();
- const bn=(S.banners||[]).filter(b=>b.activo&&(!b.hasta||b.hasta>=today())&&(!b.desde||b.desde<=today()));
- const x=(S.cross||[]).find(c=>c.activo&&c.ubic!=='Al ver un producto');const xs=x&&P(x.sug);
+ const bn=(S.banners||[]).filter(b=>b.ubic!=='Pop-up cada 5 minutos'&&onB(b)&&b.activo&&(!b.hasta||b.hasta>=today())&&(!b.desde||b.desde<=today()));
+ const x=(S.cross||[]).find(c=>c.activo&&c.ubic!=='Al ver un producto');const xs=x&&P(x.sug)&&onB(P(x.sug))?P(x.sug):null;
  const dayIdx=new Date().getDay();
  let h='';
  if(!q&&(tp.length||bn.length)){
   h+=`<section><h2>${t('today')}</h2><div class="rail">${tp.map(p=>`<button class="pcard" data-promo="${p.id}">${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg">${esc(p.tipo)}</div>`}<div class="t"><b>${esc(TX(p.titulo))}</b><span>${esc(p.tipo)}${p.valor?' · '+esc(p.valor):''} · ${esc(p.desde)}–${esc(p.hasta)}</span></div></button>`).join('')}${bn.map(b=>`<button class="pcard" style="background:var(--pc);color:#fff;border:1px solid var(--pa)" ${b.prod&&P(b.prod)?`data-p="${b.prod}"`:`data-ban="${b.id}"`}>${b.img?`<img src="${b.img}" alt="">`:`<div class="noimg" style="background:var(--pc);font-size:26px;padding:16px;text-align:center">${esc(TX(b.titulo))}</div>`}${b.img?`<div class="t"><b>${esc(TX(b.titulo))}</b></div>`:''}</button>`).join('')}</div></section>`;
  }
- if(!q&&S.promos.some(p=>p.activa)){
-  h+=`<section><h2>${t('week')}</h2>${S.promos.filter(p=>p.activa).map(p=>`<div style="margin-bottom:12px"><b>${esc(TX(p.titulo))}</b> <span class="tag">${esc(p.tipo)}</span><div class="week">${t('days').map((d,i)=>`<div class="${p.dias.includes(i)?'on':''} ${i===dayIdx?'td':''}">${d}</div>`).join('')}</div></div>`).join('')}</section>`;
+ if(!q&&S.promos.some(p=>onB(p)&&p.activa)){
+  h+=`<section><h2>${t('week')}</h2>${S.promos.filter(p=>onB(p)&&p.activa).map(p=>`<div style="margin-bottom:12px"><b>${esc(TX(p.titulo))}</b> <span class="tag">${esc(p.tipo)}</span><div class="week">${t('days').map((d,i)=>`<div class="${p.dias.includes(i)?'on':''} ${i===dayIdx?'td':''}">${d}</div>`).join('')}</div></div>`).join('')}</section>`;
  }
  if(!q&&xs)h+=`<div class="cross">${xs.img?`<img src="${xs.img}" alt="">`:'<div class="ph"></div>'}<div style="flex:1"><div style="font-size:13px;color:var(--mut)">${esc(TX(x.titulo))}</div><b>${esc(N(xs,'nombre'))}</b>${xs.precio>0?' · '+money(xs.precio):''}</div><button class="btn a" data-p="${xs.id}" aria-label="${esc(N(xs,'nombre'))}">+</button></div>`;
  const shown=cats.filter(c=>S.prods.some(p=>p.cat===c.id&&vis(p)));
@@ -257,7 +275,7 @@ function sheet(id){
  draw();$('#dlg').showModal();
 }
 function suggest(id){
- const x=(S.cross||[]).find(c=>c.activo&&c.sug!==id&&!st.cart.items[c.sug]);const s=x&&P(x.sug);if(!s||!s.stock)return;
+ const x=(S.cross||[]).find(c=>c.activo&&c.sug!==id&&!st.cart.items[c.sug]);const s=x&&P(x.sug);if(!s||!s.stock||!onB(s))return;
  setTimeout(()=>{$('#dc').innerHTML=`<p style="margin:0;color:var(--mut)">${t('sug')}</p><h2>${esc(TX(x.titulo))}</h2><div class="line">${s.img?`<img src="${s.img}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:''}<div class="sp"><b>${esc(N(s,'nombre'))}</b><div>${money(s.precio)}</div></div></div><div style="display:flex;gap:10px"><button class="btn g" style="flex:1" id="no">${t('close')}</button><button class="btn a" style="flex:1" id="yes">${t('add')}</button></div>`;
  $('#no').onclick=()=>$('#dlg').close();$('#yes').onclick=()=>{st.cart.items[s.id]=(st.cart.items[s.id]||0)+1;saveCart();$('#dlg').close();fab();toast(t('added'))};$('#dlg').showModal()},450);
 }
@@ -267,7 +285,7 @@ function suggest(id){
 const TX=v=>(st.L!=='es'&&window.praiaEN&&window.praiaEN[v])||v;
 function PK(k){const [id,o]=String(k).split('~');const p=P(id);if(!p)return null;const all=p.opciones||[];const op=o===undefined?null:(all.find(x=>x.n===decodeURIComponent(o))||(/^\d+$/.test(o)?all[+o]:null));return {p,id,price:op?+op.p:+p.precio||0,label:op?op.n:''}}
 const OPS=p=>{const b=curB();return (p.opciones||[]).filter(o=>o&&o.n&&(!b||!Array.isArray(o.sucs)||o.sucs.includes(b.id)))};
-function priceTxt(p){const o=OPS(p);return o.length?o.map(x=>`${esc(TX(x.n))} ${money(x.p)}`).join(' · '):p.precio>0?money(p.precio):''}
+function priceTxt(p){const o=OPS(p);return o.length?o.every(x=>+x.p===+o[0].p)?money(o[0].p):o.map(x=>`${esc(TX(x.n))} ${money(x.p)}`).join(' · '):p.precio>0?money(p.precio):''}
 function totals(){
  let sub=0,promo=0;
  for(const [k,q] of Object.entries(st.cart.items)){const L=PK(k);if(!L)continue;const v=L.price;sub+=v*q;const pr=promoOf(L.id);
@@ -301,7 +319,7 @@ function waiter(){
 /* welcome pop-up */
 function welcome(){
  try{if(sessionStorage.getItem('praia_cli_pop'))return}catch(e){}
- const p=todayPromos()[0];const b=!p&&(S.banners||[]).find(b=>b.activo&&(!b.hasta||b.hasta>=today())&&(!b.desde||b.desde<=today()));
+ const p=todayPromos()[0];const b=!p&&(S.banners||[]).find(b=>b.ubic!=='Pop-up cada 5 minutos'&&onB(b)&&b.activo&&(!b.hasta||b.hasta>=today())&&(!b.desde||b.desde<=today()));
  if(!p&&!b)return;
  try{sessionStorage.setItem('praia_cli_pop','1')}catch(e){}
  const img=(p||b).img,ttl=(p||b).titulo,first=p?p.prods.find(id=>P(id)?.stock):b.prod;
@@ -327,7 +345,24 @@ $('#fab').onclick=()=>order();
 $('#q').addEventListener('input',e=>{st.q=e.target.value;const pos=e.target.selectionStart;render();$('#q').focus();try{$('#q').setSelectionRange(pos,pos)}catch(x){}});
 addEventListener('storage',e=>{if(e.key===K){S=ls.get(K)||S;render()}});
 render();
-welcome();
+/* pop-up de eventos: al entrar y cada 5 minutos mientras se ve el menú */
+const EV_MS=5*60*1000,KE='praia_evento_ult';
+const evLast=v=>{try{if(v!==undefined)sessionStorage.setItem(KE,v);return +sessionStorage.getItem(KE)||0}catch(e){if(v!==undefined)evLast.m=v;return evLast.m||0}};
+const evBan=()=>(S.banners||[]).filter(b=>b.ubic==='Pop-up cada 5 minutos'&&b.img&&onB(b)&&b.activo&&(!b.hasta||b.hasta>=today())&&(!b.desde||b.desde<=today()));
+function evento(){
+ const L=evBan();if(!L.length||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||Date.now()-evLast()<EV_MS)return;
+ const w=curB()?.wa,en=st.L!=='es';evLast(Date.now());
+ $('#evc').innerHTML=`<div class="evt"><b>${esc(TX(L[0].titulo))}</b><button class="x" id="evx" aria-label="${t('close')}">×</button></div><div class="evr" id="evr" tabindex="0">${L.map(b=>`<img src="${esc(b.img)}" alt="${esc(TX(b.titulo))}">`).join('')}</div>${L.length>1?`<div class="evd">${L.map((b,i)=>`<button data-ev="${i}" class="${i?'':'on'}" aria-label="${esc(TX(b.titulo))}"></button>`).join('')}</div>`:''}<div class="acts">${w?`<a class="btn a" href="${esc(w)}" target="_blank" rel="noopener">${en?'Book now':'Reservar'}</a>`:''}<button class="btn o" id="evn">${t('see')}</button></div>`;
+ const r=$('#evr'),D=[...$('#evc').querySelectorAll('[data-ev]')];
+ D.forEach((d,i)=>d.onclick=()=>r.scrollTo({left:i*r.clientWidth,behavior:'smooth'}));
+ r.onscroll=()=>{const i=Math.round(r.scrollLeft/r.clientWidth);D.forEach((d,j)=>d.classList.toggle('on',i===j))};
+ $('#evx').onclick=$('#evn').onclick=()=>$('#ev').close();
+ $('#ev').showModal();r.scrollLeft=0;
+}
+$('#ev').addEventListener('click',e=>{if(e.target===$('#ev'))$('#ev').close()});
+$('#ev').addEventListener('close',()=>evLast(Date.now()));
+setInterval(evento,5000);
+welcome();setTimeout(evento,1200);
 }
 </script>
 </body>
