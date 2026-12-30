@@ -110,7 +110,10 @@ section{padding:clamp(72px,10vw,130px) 0}
 .list li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #1111171f;padding-bottom:10px;font-weight:600}
 .list li b{color:#8a6a1f;font-family:Archivo,sans-serif}
 
-#bar .ph{aspect-ratio:3/2}
+#bar{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#000}
+#bar .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.82}
+#bar:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 70%,#0b0b0b),linear-gradient(90deg,#000e 0%,#000b 34%,#0005 62%,#0000 88%)}
+#bar .wrap{position:relative;z-index:1;width:100%}#bar .wrap>*{max-width:560px}#bar .btn{max-width:none}#bar .lead{color:#fff}
 
 #galeria{padding-bottom:clamp(56px,8vw,96px)}
 .ghead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -166,7 +169,7 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
  .split,.duo-wrap{grid-template-columns:minmax(0,1fr)}
  .sp,.sp:nth-child(n+4){grid-column:span 3;aspect-ratio:4/5}.sp:last-child{grid-column:1/-1;aspect-ratio:4/3}.sp h3{font-size:28px}
  .info{grid-template-columns:minmax(0,1fr)}
- .rev .ph{order:-1}
+ #bar{align-items:end}#bar .bg{object-position:66% 50%}#bar:after{background:linear-gradient(180deg,#0003 0%,#0004 30%,#000c 60%,#000 100%)}
 }
 @media(max-width:520px){.float{right:12px;bottom:14px;gap:9px}.fl{width:46px;height:46px}.fl svg{width:23px;height:23px}.fl.gg i{width:20px;height:20px;line-height:20px;font-size:12px}.spaces{gap:22px}.sp,.sp:nth-child(n+4),.sp:last-child{grid-column:1/-1;aspect-ratio:1}.sp p{font-size:16px}.menu-btn{width:100%;max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -233,15 +236,15 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
  </div>
 </div></section>
 
-<section id="bar"><div class="wrap split rev">
- <div>
+<section id="bar">
+ <img class="bg" src="img/real-barra-ancha.jpg" alt="Barra de Praia con columpios de cuerda" loading="lazy">
+ <div class="wrap">
   <div class="kick">Bar</div>
   <h2>Brindis en columpio</h2>
   <p class="lead">Siéntate en un columpio frente a la barra de madera viva y deja que el bartender haga lo suyo: cócteles de la casa, clásicos de siempre y botellas para celebrar en grupo.</p>
   <a class="btn o" href="cliente.html#los-santos">Ver cócteles y botellas</a>
  </div>
- <div class="ph"><img src="img/real-barra.jpg" alt="Barra de Praia con columpios de cuerda" loading="lazy"></div>
-</div></section>
+</section>
 
 <section id="galeria"><div class="wrap ghead"><div><div class="kick">Galería</div><h2>Así suena, así se siente Praia</h2></div><div class="gnav"><button id="gp" aria-label="Anterior">←</button><button id="gn" aria-label="Siguiente">→</button></div></div>
  <div class="rail" id="rail" tabindex="0" aria-label="Galería de videos"></div>
