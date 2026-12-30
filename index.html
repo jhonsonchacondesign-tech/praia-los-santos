@@ -29,16 +29,19 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
 header.s{background:#0b0b0bee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #c9a24a40}
-.bar{display:flex;align-items:center;gap:20px;height:72px}
-.bar>img{height:44px;width:auto}
-@media(min-width:701px){.bar{height:96px}.bar>img{height:72px}header.s .bar{height:80px}header.s .bar>img{height:58px}.bar>img{transition:height .3s}}
-nav{display:flex;gap:4px;margin-left:auto}
-.tools{display:flex;align-items:center;gap:6px;margin-left:8px}
-.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #c9a24a88;color:var(--g2)}.ico:hover{background:#c9a24a22}.ico svg{width:20px;height:20px}
+.bar{display:flex;align-items:center;gap:clamp(10px,1.6vw,24px);height:88px}
+.brand{flex:none;display:block;border-radius:12px;transition:transform .3s,filter .3s}.brand img{display:block;height:64px;width:auto}
+.brand:hover,.brand:focus-visible{transform:scale(1.07);filter:drop-shadow(0 0 16px #e8d39bcc)}
+@media(min-width:701px){.bar{height:132px;transition:height .3s}.brand img{height:108px;transition:height .3s}header.s .bar{height:98px}header.s .brand img{height:80px}}
+nav{display:flex;gap:4px}
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #c9a24a88;color:var(--g2)}.ico{transition:transform .2s,background .2s,color .2s}.ico:hover{background:var(--gold);color:#111;transform:translateY(-3px)}.ico svg{width:20px;height:20px}
 .lang{display:flex;border:1px solid #c9a24a88;border-radius:999px;padding:3px;margin-left:4px}.lang button{border:0;background:none;color:#fff;font:800 12px Manrope,sans-serif;min-width:36px;height:32px;border-radius:999px;cursor:pointer}.lang button.on{background:var(--gold);color:#111}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;display:grid;gap:10px}.fl{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;box-shadow:0 12px 28px -10px #000c;transition:transform .15s}.fl:hover{transform:scale(1.06)}.fl svg{width:28px;height:28px}.fl.wa{background:var(--gold);color:#111}.fl.gg{position:relative;background:#fff;color:#0b0b0b;border:1px solid #c9a24a}.fl.gg i{position:absolute;top:-5px;right:-5px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#111;font:700 14px/24px Manrope,sans-serif;text-align:center}.fl.ig{background:#0b0b0b;color:var(--g2);border:1px solid #c9a24a}
-nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;opacity:.9}
-nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
+nav a{text-decoration:none;font-weight:800;font-size:clamp(14px,1.42vw,19px);padding:13px clamp(8px,1.15vw,18px);border-radius:999px;border:1.5px solid #0000;white-space:nowrap;text-shadow:0 1px 6px #000a;transition:transform .2s,background .2s,color .2s,box-shadow .2s,border-color .2s}
+nav a.on{border-color:var(--g);color:var(--g2);background:#0007}
+nav a:hover,nav a:focus-visible{background:var(--gold);color:#111;text-shadow:none;transform:translateY(-3px);box-shadow:0 12px 26px -10px #c9a24a}
+nav a:active{transform:scale(.96)}
 .mbtn{display:none;margin-left:auto;background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
 
 /* buttons */
@@ -54,7 +57,7 @@ nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero{position:relative;min-height:100svh;display:grid;place-items:end center;text-align:center;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#111}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008 0%,#0000 18%,#0000 32%,#0009 52%,#000a 82%,#000 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000c 0%,#0008 13%,#0000 28%,#0000 34%,#0009 52%,#000a 82%,#000 100%)}
 .hc{position:relative;z-index:1;padding:0 16px 84px;display:grid;justify-items:center;gap:14px}
 .hc .logo{width:min(380px,74vw);filter:drop-shadow(0 6px 24px #0008)}
 .hc .ftv{width:min(330px,66vw);color:#fff;margin-top:-4px}
@@ -67,7 +70,8 @@ nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
 
 /* sections */
 section{padding:clamp(72px,10vw,130px) 0}
-.kick{color:var(--g);font-weight:800;font-size:14px;margin-bottom:12px}
+.kick{color:var(--g);font-weight:800;font-size:clamp(15px,4.7vw,18px);line-height:1.3;margin-bottom:12px}
+@media(min-width:901px){.kick{font-size:clamp(20px,1.9vw,26px)}}
 .lead{font-size:18px;color:#e7e1d4;max-width:60ch}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .ph{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
@@ -83,7 +87,7 @@ section{padding:clamp(72px,10vw,130px) 0}
 .sp:hover img{transform:scale(1.06)}
 .sp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000d)}
 .sp div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
-.sp h3{font-size:20px}
+.sp h3{font-size:24px}
 .sp p{margin:4px 0 0;font-size:14px;color:#e7e1d4}
 
 .wide{position:relative;min-height:72vh;display:grid;align-items:end;overflow:hidden}
@@ -93,6 +97,7 @@ section{padding:clamp(72px,10vw,130px) 0}
 .wide h2{max-width:14ch}
 .wide .sky{position:absolute;z-index:1;top:clamp(56px,9vw,120px);left:50%;translate:-50% 0;width:min(900px,84vw);color:#fff;filter:drop-shadow(0 4px 18px #0006)}
 .wide .lead{margin:16px 0 26px}
+@media(min-width:901px){.wide{min-height:100vh}.wide img{object-position:50% 33%}.wide .sky{width:min(620px,48vw);left:auto;right:clamp(40px,6vw,110px);translate:none}}
 
 #gastronomia{background:#f6f1e7;color:#111}
 #gastronomia .lead{color:#3b3630}
@@ -153,22 +158,22 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 
 @media(max-width:900px){
  .tools{margin-left:auto}.tools .ico{display:none}.mbtn{margin-left:8px}
- nav{display:none;position:absolute;top:72px;left:12px;right:12px;flex-direction:column;background:#0b0b0bf5;border:1px solid #c9a24a44;border-radius:18px;padding:8px}
+ nav{display:none;position:absolute;top:88px;left:12px;right:12px;flex-direction:column;background:#0b0b0bf5;border:1px solid #c9a24a44;border-radius:18px;padding:8px}
  nav.open{display:flex}
- nav a{padding:14px 16px}
+ nav a{padding:15px 18px;font-size:19px}
  .mbtn{display:block}
  .split,.duo-wrap{grid-template-columns:minmax(0,1fr)}
  .spaces{grid-template-columns:repeat(2,minmax(0,1fr))}.sp:last-child{grid-column:1/-1;aspect-ratio:16/9}
  .info{grid-template-columns:minmax(0,1fr)}
  .rev .ph{order:-1}
 }
-@media(max-width:520px){.float{right:12px;bottom:14px;gap:9px}.fl{width:46px;height:46px}.fl svg{width:23px;height:23px}.fl.gg i{width:20px;height:20px;line-height:20px;font-size:12px}.spaces{gap:10px}.sp h3{font-size:17px}.sp p{display:none}.menu-btn{width:100%;max-width:340px}}
+@media(max-width:520px){.float{right:12px;bottom:14px;gap:9px}.fl{width:46px;height:46px}.fl svg{width:23px;height:23px}.fl.gg i{width:20px;height:20px;line-height:20px;font-size:12px}.spaces{gap:10px}.sp h3{font-size:21px}.sp p{display:none}.menu-btn{width:100%;max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
- <img src="assets/logo-blanco.png" alt="Praia Los Santos">
+ <a class="brand" href="#inicio" aria-label="Praia Los Santos, ir al inicio"><img src="assets/logo-blanco.png" alt="Praia Los Santos"></a>
  <nav id="nv" aria-label="Secciones">
   <a href="#inicio">Inicio</a><a href="#experiencia">Experiencia</a><a href="#gastronomia">Gastronomía</a><a href="#bar">Bar</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a>
  </nav>
@@ -198,26 +203,26 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
    <p class="lead" style="margin-top:12px">Cruza los arcos de madera y escoge tu rincón: un bohío fresco con aire acondicionado, una hamaca en la arena junto al bar, un lounge hundido para tu gente, el deck frente al mar o el jardín donde el DJ marca el ritmo.</p>
    <a class="btn g" href="cliente.html#los-santos" style="margin-top:14px">Ver el menú</a>
   </div>
-  <div class="ph tall"><img src="img/lounge-arena.jpg" alt="Lounge hundido en la arena con amigos compartiendo" loading="lazy"></div>
+  <div class="ph tall"><img src="img/real-experiencia.jpg" alt="Camastros de madera sobre la arena en Praia Los Santos" loading="lazy"></div>
  </div>
  <h3 class="areas">Nuestras áreas</h3>
  <div class="spaces">
-  <div class="sp"><img src="img/bar.jpg" alt="Área Bohíos de Praia Los Santos" loading="lazy"><div><h3>Bohíos</h3><p>Áreas cerradas con aire acondicionado.</p></div></div>
-  <div class="sp"><img src="img/hamaca.jpg" alt="Área Arenas de Praia Los Santos" loading="lazy"><div><h3>Arenas</h3><p>Junto a los bares, con hamacas y sillas pajareras.</p></div></div>
-  <div class="sp"><img src="img/lounge-mar.jpg" alt="Área Lounge de Praia Los Santos" loading="lazy"><div><h3>Lounge</h3><p>Salas hundidas en la arena para tu grupo.</p></div></div>
-  <div class="sp"><img src="img/camas.jpg" alt="Área Deck de Praia Los Santos" loading="lazy"><div><h3>Deck</h3><p>Frente al mar, en el mezanine de madera.</p></div></div>
-  <div class="sp"><img src="img/dj.jpg" alt="Área Jardín de Praia Los Santos" loading="lazy"><div><h3>Jardín</h3><p>Alrededor del DJ, donde se vive el vibe.</p></div></div>
+  <div class="sp"><img src="img/real-bohios.jpg" alt="Área Bohíos de Praia Los Santos" loading="lazy"><div><h3>Bohíos</h3><p>Áreas cerradas con aire acondicionado.</p></div></div>
+  <div class="sp"><img src="img/real-arenas.jpg" alt="Área Arenas de Praia Los Santos" loading="lazy"><div><h3>Arenas</h3><p>Junto a los bares, con hamacas y sillas pajareras.</p></div></div>
+  <div class="sp"><img src="img/real-lounge.jpg" alt="Área Lounge de Praia Los Santos" loading="lazy"><div><h3>Lounge</h3><p>Salas hundidas en la arena para tu grupo.</p></div></div>
+  <div class="sp"><img src="img/real-deck.jpg" alt="Área Deck de Praia Los Santos" loading="lazy"><div><h3>Deck</h3><p>Frente al mar, en el mezanine de madera.</p></div></div>
+  <div class="sp"><img src="img/real-jardin.jpg" alt="Área Jardín de Praia Los Santos" loading="lazy"><div><h3>Jardín</h3><p>Alrededor del DJ, donde se vive el vibe.</p></div></div>
  </div>
 </div></section>
 
-<div class="wide"><img src="img/fachada.jpg" alt="Praia Los Santos visto desde la playa" loading="lazy"><span class="ftv sky" role="img" aria-label="Feel The Vibes"></span><div class="wrap">
+<div class="wide"><img src="img/real-atardecer.jpg" alt="Atardecer en el deck de Praia Los Santos con luces encendidas" loading="lazy"><span class="ftv sky" role="img" aria-label="Feel The Vibes"></span><div class="wrap">
  <h2>Aquí el sol se despide bailando</h2>
  <p class="lead">Madera, fibras tejidas a mano, luces cálidas y música en vivo. Un rincón bohemio en La Villa donde el día se estira y la noche llega sin avisar.</p>
  <a class="btn g" href="https://wa.me/message/RTTT6LMW65P7K1" target="_blank" rel="noopener">Aparta tu lugar</a>
 </div></div>
 
 <section id="gastronomia"><div class="wrap split">
- <div class="duo"><div class="ph"><img src="img/restaurante.jpg" alt="Ceviche y pulpo servidos en el restaurante" loading="lazy"></div><div class="ph"><img src="img/mesa-mar.jpg" alt="Mariscos y cóctel en una mesa frente al mar" loading="lazy"></div></div>
+ <div class="duo"><div class="ph"><img src="img/real-restaurante.jpg" alt="Mesas del restaurante entre plantas y lámparas tejidas" loading="lazy"></div><div class="ph"><img src="img/real-mesa.jpg" alt="Mesas del deck frente al mar" loading="lazy"></div></div>
  <div>
   <div class="kick">Gastronomía</div>
   <h2>Sabor de mar, alma santeña</h2>
@@ -234,7 +239,7 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
   <p class="lead">Siéntate en un columpio frente a la barra de madera viva y deja que el bartender haga lo suyo: cócteles de la casa, clásicos de siempre y botellas para celebrar en grupo.</p>
   <a class="btn o" href="cliente.html#los-santos">Ver cócteles y botellas</a>
  </div>
- <div class="ph"><img src="img/bar.jpg" alt="Barra con columpios de cuerda y nichos iluminados" loading="lazy"></div>
+ <div class="ph"><img src="img/real-barra.jpg" alt="Barra de Praia con columpios de cuerda" loading="lazy"></div>
 </div></section>
 
 <section id="galeria"><div class="wrap ghead"><div><div class="kick">Galería</div><h2>Así suena, así se siente Praia</h2></div><div class="gnav"><button id="gp" aria-label="Anterior">←</button><button id="gn" aria-label="Siguiente">→</button></div></div>
@@ -312,6 +317,8 @@ const step=d=>$('rail').scrollBy({left:d*$('rail').clientWidth*.8,behavior:'smoo
 $('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
 $('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const hd=$('hd');const onS=()=>hd.classList.toggle('s',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+/* marca en el menú la sección que se está viendo */
+{const ls=[...document.querySelectorAll('#nv a')],o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});ls.forEach(a=>{const t=document.querySelector(a.hash);if(t)o.observe(t)})}
 $('mb').onclick=()=>{const o=$('nv').classList.toggle('open');$('mb').setAttribute('aria-expanded',o)};
 $('nv').addEventListener('click',e=>{if(e.target.closest('a')){$('nv').classList.remove('open');$('mb').setAttribute('aria-expanded',false)}});
 
