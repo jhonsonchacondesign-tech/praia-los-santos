@@ -53,10 +53,8 @@ nav a:hover,nav a:focus-visible{background:#ffffff1a;opacity:1}
 /* hero */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero{position:relative;min-height:100svh;display:grid;place-items:end center;text-align:center;overflow:hidden}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero picture img{animation:zoom 22s ease-out both;object-position:32% 20%}
-@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008 0%,#0000 18%,#0000 30%,#000a 50%,#000d 76%,#000 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#111}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008 0%,#0000 18%,#0000 32%,#0009 52%,#000a 82%,#000 100%)}
 .hc{position:relative;z-index:1;padding:0 16px 84px;display:grid;justify-items:center;gap:14px}
 .hc .logo{width:min(380px,74vw);filter:drop-shadow(0 6px 24px #0008)}
 .hc .ftv{width:min(330px,66vw);color:#fff;margin-top:-4px}
@@ -174,7 +172,7 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 
 <main>
 <section class="hero" id="inicio" style="padding:0">
- <picture><img src="portada-editorial.jpg" alt="Fachada y arcos de madera en la entrada de Praia Los Santos"></picture>
+ <video id="hv" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
  <div class="hc">
   <h1 class="sr">Praia Los Santos · Beach Club, Restaurant & Bar</h1>
   <span class="ftv" role="img" aria-label="Feel The Vibes"></span>
@@ -271,6 +269,15 @@ input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:
 <script>
 {
 const $=i=>document.getElementById(i);
+/* Video de portada: horizontal o vertical según la pantalla */
+(()=>{const v=document.getElementById('hv'),mq=matchMedia('(max-aspect-ratio:3/4)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+v.muted=true;
+const play=()=>{if(!calm&&v.paused)v.play().catch(()=>{})};
+const set=()=>{const f='portada-video'+(mq.matches?'-movil':'');v.poster=f+'.jpg';if(calm){v.autoplay=false;return}v.src=f+'.mp4';play()};
+set();mq.addEventListener('change',set);
+['touchstart','click','scroll'].forEach(e=>addEventListener(e,play,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
+new IntersectionObserver(([e])=>e.isIntersecting?play():v.pause()).observe(v)})();
 const G=[['../portada-editorial','l'],['aerea','l'],['lounge-arena'],['bar-columpios'],['fachada','l'],['camas'],['restaurante'],['bar','l'],['hamaca'],['dj'],['mesa-mar'],['lounge-mar']];
 
 /* Idiomas ES / EN */
