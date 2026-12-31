@@ -1,6 +1,6 @@
 /* Acceso al panel: solo correos autorizados. El panel está cifrado; aquí no hay claves ni códigos. */
 (()=>{
-const U=/*USUARIOS*/[{"h": "0b5e4866907af08c02188146ae4384ddfd300630a784d6698f54f3af277b26e4", "s": "BSitZyMlM6XtHngBQ83vDA==", "i": "hqBlYfzaCNUWGJJS", "c": "g1WqUA7ygyezLAZiduxm26d/zGlRJyuw4GD/0Mumce5qGAl1rGjhVSmbB7s3HegK"}, {"h": "bbeff989f92b77356ad78dc0507a7743ab832110ebb385fc6768b81dcb4aad14", "s": "dFXe9NjgNSxPOAT4gntDSA==", "i": "Ny+0cEgzqzIENCc+", "c": "RQXQPE+UXxYjmiwKzQnFC27OXfW7ilFKolUZuVxNhFLgCYRk0a0U7pL0VQa1s7LM"}]/*FIN*/,KL='praia_acceso_v2',KP='praia_panel_k',KU='praia_panel_u',KS='praia_admin_sess',N=310000;
+const U=/*USUARIOS*/[{"h": "0b5e4866907af08c02188146ae4384ddfd300630a784d6698f54f3af277b26e4", "s": "Ov9NVML+RnvY5ocR2xUuPg==", "i": "Akak9I8xGWKHLc+p", "c": "yD0WZysn5rSY3Pf/Q4Migk44ea96B4QEsKMjO8+CJDKX7siIk9bj/BLL+gGKSWoH"}, {"h": "bbeff989f92b77356ad78dc0507a7743ab832110ebb385fc6768b81dcb4aad14", "s": "rEZ+3ip9l2guzmA4MmmTeg==", "i": "rNGSz0i33sajGAV3", "c": "LBd1JmOlsZqsaHeIbnKYeGbsamhFLl7gMP2TTH+rd0H4Bl5XHLVKRG4FU8empWlQ"}]/*FIN*/,KL='praia_acceso_v2',KP='praia_panel_k',KU='praia_panel_u',KS='praia_admin_sess',N=310000;
 const E=new TextEncoder(),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const norm=c=>String(c).trim().toLowerCase(),cod=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
