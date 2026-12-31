@@ -338,7 +338,7 @@ $('nv').addEventListener('click',e=>{if(e.target.closest('a')){$('nv').classList
 /* Acceso de administrador: solo correos autorizados (ver acceso.js) */
 let act=false;
 const modo=a=>{act=a;$('at').textContent=a?'Activar mi acceso':'Administrador';$('ah').textContent=a?'Escribe tu correo autorizado, tu código de activación y la contraseña que quieras usar.':'Ingresa con el correo y la contraseña del administrador.';$('akl').hidden=$('acl').hidden=!a;$('apl').textContent=a?'Crea tu contraseña':'Contraseña';$('as').textContent=a?'Activar y entrar':'Ingresar';$('am').textContent=a?'Ya tengo contraseña en este equipo':'Primera vez, equipo nuevo u olvidé mi contraseña';$('ap').autocomplete=a?'new-password':'current-password';$('ar').textContent='';if(praiaLang()==='en')setLang('en')};
-$('adm').onclick=()=>{if(praiaAcceso.actual())return location.href='panel.html#inicio';modo(!praiaAcceso.hay());$('dl').showModal();$('ae').focus()};
+$('adm').onclick=()=>{if(praiaAcceso.actual())return location.href='panel.html?v='+Date.now()+'#inicio';modo(!praiaAcceso.hay());$('dl').showModal();$('ae').focus()};
 $('am').onclick=()=>modo(!act);
 if(location.hash==='#admin'){history.replaceState(null,'',location.pathname+location.search);$('adm').click()}
 $('ax').onclick=()=>$('dl').close();
@@ -354,7 +354,7 @@ $('af').addEventListener('submit',async e=>{
  if(x==='activar'){modo(true);return no('En este equipo aún no has activado tu acceso. Usa tu código de activación.')}
  if(x!=='ok')return no({correo:'Este correo no tiene acceso al panel.',clave:'Correo o contraseña incorrectos.',codigo:'El código de activación no es correcto.'}[x]||'No se pudo entrar. Intenta de nuevo.');
  ['ap','ac','ak'].forEach(i=>$(i).value='');
- location.href='panel.html#inicio';
+ location.href='panel.html?v='+Date.now()+'#inicio';
 });
 }
 </script>
